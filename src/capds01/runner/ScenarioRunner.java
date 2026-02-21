@@ -35,7 +35,18 @@ public class ScenarioRunner {
         productsLoaded = true;
         System.out.println("Scenario1: Products loaded.");
     }
-
+    public void processAllPendingOrders() {
+    ensureOrders();
+    int n = orders.pendingCount();
+    if (n == 0) {
+        System.out.println("No pending orders.");
+        return;
+    }
+    System.out.println("Processing " + n + " order(s)...");
+    while (orders.pendingCount() > 0) {
+        orders.processNext();
+    }
+}
    public void scenario2_placeOrders() {
     ensureProducts();
 
@@ -68,6 +79,43 @@ public class ScenarioRunner {
         ensureOrders();
         orders.processNext();
     }
+    public void timingDemoSorts(Scanner sc) {
+    ensureProducts();
+    System.out.print("Enter N for timing demo (e.g., 1000 or 5000): ");
+    int n = Integer.parseInt(sc.nextLine().trim());
+
+    Product[] small = inv.allProductsArray();
+    if (small.length == 0) {
+        System.out.println("No products available.");
+        return;
+    }
+
+    java.util.Random rnd = new java.util.Random(7);
+    Product[] base = new Product[n];
+    for (int i = 0; i < n; i++) base[i] = small[rnd.nextInt(small.length)];
+
+    Product[] a1 = java.util.Arrays.copyOf(base, base.length);
+    Product[] a2 = java.util.Arrays.copyOf(base, base.length);
+
+    Comparator<Product> byPrice = (x, y) -> Double.compare(x.price, y.price);
+
+    long t1 = System.nanoTime();
+    Sort.insertion(a1, byPrice);
+    long t2 = System.nanoTime();
+    Sort.mergeSort(a2, byPrice);
+    long t3 = System.nanoTime();
+
+    System.out.println("Insertion sort time (ms): " + (t2 - t1) / 1_000_000.0);
+    System.out.println("Merge sort time (ms):     " + (t3 - t2) / 1_000_000.0);
+}
+
+public void printCOMapping() {
+    System.out.println("CO Mapping:");
+    System.out.println("CO1: Sort/Search in ds/algo (Sort.mergeSort, Sort.insertion, Search.binary)");
+    System.out.println("CO2: SinglyLinkedList used for Order.items and Inventory catalog");
+    System.out.println("CO3: LinkedQueue for orders + ArrayStack for undo");
+    System.out.println("CO4: HashTableChaining for SKU->Product and OrderID->Order");
+}
 
     public void undoLastOnly() {
         boolean ok = undo.undoLast();

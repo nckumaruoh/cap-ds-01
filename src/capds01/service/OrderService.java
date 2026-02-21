@@ -16,6 +16,9 @@ public class OrderService {
         this.inv = inv;
         this.undo = undo;
     }
+    public int pendingCount() {
+    return q.size();
+}
 
     public void placeOrder(Order o) {
         orderIndex.put(o.orderId, o);

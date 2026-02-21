@@ -15,6 +15,17 @@ public class Sort {
         ms(a, tmp, m + 1, r, cmp);
         merge(a, tmp, l, m, r, cmp);
     }
+    public static <T> void insertion(T[] a, java.util.Comparator<T> cmp) {
+    for (int i = 1; i < a.length; i++) {
+        T key = a[i];
+        int j = i - 1;
+        while (j >= 0 && cmp.compare(a[j], key) > 0) {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;
+    }
+}
 
     private static <T> void merge(T[] a, T[] tmp, int l, int m, int r, java.util.Comparator<T> cmp) {
         int i = l, j = m + 1, k = l;
