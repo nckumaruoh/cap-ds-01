@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+        "type": "java",
+        "name": "Main",
+        "request": "launch",
+        "mainClass": "capds01.runner.Main",
+        "projectName": "cap-ds-01_55ac1b9d"
+    },
+    {
+        "type": "java",
+        "name": "Run CAP-DS-01 (Main)",
+        "request": "launch",
+        "mainClass": "capds01.runner.Main",
+        "projectName": "cap-ds-01"
+    }
+]
+}

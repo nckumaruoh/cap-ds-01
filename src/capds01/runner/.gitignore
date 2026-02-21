@@ -1,0 +1,9 @@
+# Java build output
+out/
+
+# VS Code (keep settings/launch, ignore extra noise)
+.vscode/*.log
+
+# OS / temp
+.DS_Store
+Thumbs.db

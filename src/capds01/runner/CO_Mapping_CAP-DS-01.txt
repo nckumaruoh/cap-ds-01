@@ -1,0 +1,18 @@
+CAP-DS-01: E-Commerce Order & Inventory Engine (Approach 2)
+
+CO1 (Searching & Sorting):
+ - Sort.mergeSort() used in Scenario4 for report generation
+ - Search.binary() demonstrated in Scenario4 (after sorting by SKU)
+
+CO2 (Linked Lists):
+ - SinglyLinkedList<T> implemented in ds/list
+ - Order.items uses SinglyLinkedList<OrderItem> (add + traverse)
+
+CO3 (Stacks & Queues):
+ - LinkedQueue<Order> implemented in ds/queue; used for FIFO order processing
+ - ArrayStack<UndoAction> implemented in ds/stack; used in UndoService (LIFO undo)
+
+CO4 (Hashing):
+ - HashTableChaining<K,V> implemented in ds/hash
+ - InventoryService uses hash: SKU -> Product
+ - OrderService uses hash: OrderID -> Order
